@@ -4,7 +4,8 @@ IADO is an OWL 2 DL ontology of the administrative documents that Indian public 
 memoranda, office orders, circulars, notifications, letters, public and trade notices, advertisements and
 press releases, and their corrigenda and addenda. Version 1.0.0. Namespace `iado:` = `https://w3id.org/iado#`
 (persistent IRI `https://w3id.org/iado`; until its redirects work, use this repository). How to cite:
-`CITATION.cff`. Release metadata (VoID and DCAT): `iado/void.ttl`.
+`CITATION.cff`, DOI [10.5281/zenodo.25370872](https://doi.org/10.5281/zenodo.25370872) (always the latest
+archived version). Release metadata (VoID and DCAT): `iado/void.ttl`.
 
 | folder | what it holds |
 |---|---|
