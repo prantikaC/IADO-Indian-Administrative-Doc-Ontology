@@ -1,6 +1,6 @@
 # IADO: Indian Administrative Documents Ontology
 
-Version 1.0.0 (the w3id redirects are pending; until they work, use the repository). Namespace
+Version 1.0.0. Namespace
 `iado:` = `https://w3id.org/iado#`. Licences: CC BY 4.0 for the ontology, documentation, examples and data
 (`LICENSE`); MIT for the code in `scripts/` (`LICENSE-CODE`). The licence covers what this release adds:
 the ontology, the descriptions in the examples and the code. The documents themselves, and the quotes from them
