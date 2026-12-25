@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:org="http://www.w3.org/ns/org#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#"
+     xmlns:prov="http://www.w3.org/ns/prov#">
+    <owl:Ontology rdf:about="https://w3id.org/iado/insurance">
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:modified>2026-12-15</dct:modified>
+        <dct:title xml:lang="en">IADO insurance</dct:title>
+        <dct:description xml:lang="en">Insurance products, insurers, intermediaries and policyholders, as in documents of the Insurance Regulatory and Development Authority of India.</dct:description>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/core"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0/insurance"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#underwrittenBy -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#underwrittenBy">
+        <rdfs:label xml:lang="en">underwritten by</rdfs:label>
+        <skos:definition xml:lang="en">The insurer that carries the risk of the product, not an intermediary (an agent, a bank or a point-of-sales person) that sells it.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/org#Organization"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#InsuranceProduct"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#GeneralInsurance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#GeneralInsurance">
+        <rdfs:label xml:lang="en">general insurance</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#InsuranceProduct"/>
+        <skos:definition xml:lang="en">Insurance of property, vehicles, crops, travel or liability.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#HealthInsurance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#HealthInsurance">
+        <rdfs:label xml:lang="en">health insurance</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#InsuranceProduct"/>
+        <skos:definition xml:lang="en">Insurance that pays for medical treatment.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#InsuranceProduct -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#InsuranceProduct">
+        <rdfs:label xml:lang="en">insurance product</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#RegulatedItem"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">An insurance policy that an insurer offers on the market, whose terms a provision sets or approves. Cover that employees receive under a government scheme, such as CGEGIS, is iado:GroupInsurance.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#IntermediaryGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#IntermediaryGroup">
+        <rdfs:label xml:lang="en">intermediary group</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#TargetGroup"/>
+        <skos:definition xml:lang="en">Agents, brokers, corporate agents, web aggregators or third-party administrators.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#LifeInsurance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#LifeInsurance">
+        <rdfs:label xml:lang="en">life insurance</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#InsuranceProduct"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">Insurance that pays on death or at the end of a term.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#PolicyholderGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#PolicyholderGroup">
+        <rdfs:label xml:lang="en">policyholder group</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#TargetGroup"/>
+        <skos:definition xml:lang="en">Holders of insurance policies, or people insured under them.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+

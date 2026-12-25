@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:org="http://www.w3.org/ns/org#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#"
+     xmlns:prov="http://www.w3.org/ns/prov#">
+    <owl:Ontology rdf:about="https://w3id.org/iado/education">
+        <dct:modified>2026-12-18</dct:modified>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:title xml:lang="en">IADO education and research</dct:title>
+        <dct:description xml:lang="en">Students, teachers and researchers, fellowships, scholarships and research grants, courses and degrees, and the bodies that run schools, universities and research.</dct:description>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/core"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/service"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0/education"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#offeredBy -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#offeredBy">
+        <rdfs:label xml:lang="en">offered by</rdfs:label>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">The body that offers the course.</skos:definition>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/org#Organization"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#Course"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#College -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#College">
+        <rdfs:label xml:lang="en">college</rdfs:label>
+        <rdfs:label xml:lang="hi">महाविद्यालय</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Institution"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A college.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ContingencyGrant -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ContingencyGrant">
+        <rdfs:label xml:lang="en">contingency grant</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#ResearchGrant"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A yearly grant to a research fellow for books, consumables and travel.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Course -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Course">
+        <rdfs:label xml:lang="en">course</rdfs:label>
+        <rdfs:label xml:lang="hi">पाठ्यक्रम</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#RegulatedItem"/>
+        <skos:definition xml:lang="en">A course or programme of study that an institution offers. Provisions set its terms, such as its fee, its seats or who may join, and later provisions revise them.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#CourseApproval -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#CourseApproval">
+        <rdfs:label xml:lang="en">course approval</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Topic"/>
+        <skos:definition xml:lang="en">Permission for an institution to run a course or to admit students. Not the approval a document records, which is iado:approvedBy.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Degree -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Degree">
+        <rdfs:label xml:lang="en">degree</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#RegulatedItem"/>
+        <skos:definition xml:lang="en">A degree that a university may award, whose terms a provision sets.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ExaminationAgency -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ExaminationAgency">
+        <rdfs:label xml:lang="en">examination agency</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StatutoryBody"/>
+        <skos:definition xml:lang="en">A body that conducts national examinations.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ExaminationResult -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ExaminationResult">
+        <rdfs:label xml:lang="en">examination result</rdfs:label>
+        <rdfs:label xml:lang="hi">परीक्षा परिणाम</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#PublishedList"/>
+        <skos:definition xml:lang="en">The declared result of an examination.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Fellowship -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Fellowship">
+        <rdfs:label xml:lang="en">fellowship</rdfs:label>
+        <rdfs:label xml:lang="hi">अध्येतावृत्ति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">A monthly sum paid to a research scholar for a fixed tenure, such as a JRF or SRF.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Institute -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Institute">
+        <rdfs:label xml:lang="en">institute</rdfs:label>
+        <rdfs:label xml:lang="hi">संस्थान</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Institution"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">An institute of research or higher education.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#InstitutionGroup -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#InstitutionGroup">
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#StudentGroup"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#Laboratory -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Laboratory">
+        <rdfs:label xml:lang="en">laboratory</rdfs:label>
+        <rdfs:label xml:lang="hi">प्रयोगशाला</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Institution"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A laboratory or research institute of a council.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#OnlineCourse -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#OnlineCourse">
+        <rdfs:label xml:lang="en">online course</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Course"/>
+        <skos:definition xml:lang="en">A course taught online, such as on SWAYAM.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ResearchAssociateship -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ResearchAssociateship">
+        <rdfs:label xml:lang="en">research associateship</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Fellowship"/>
+        <skos:definition xml:lang="en">A fellowship for researchers who already hold a doctorate.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ResearchCouncil -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ResearchCouncil">
+        <rdfs:label xml:lang="en">research council</rdfs:label>
+        <rdfs:label xml:lang="hi">अनुसंधान परिषद</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StatutoryBody"/>
+        <skos:definition xml:lang="en">A council that funds and runs research laboratories.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ResearchGrant -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ResearchGrant">
+        <rdfs:label xml:lang="en">research grant</rdfs:label>
+        <rdfs:label xml:lang="hi">अनुसंधान अनुदान</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">Money given for a research project or for research expenses.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ResearchProject -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ResearchProject">
+        <rdfs:label xml:lang="en">research project</rdfs:label>
+        <skos:definition xml:lang="en">A funded research project with an investigator and a duration. It is carried out under a scheme or with a grant; it is not itself a government scheme.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ResearchScholarGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ResearchScholarGroup">
+        <rdfs:label xml:lang="en">research scholar group</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StudentGroup"/>
+        <skos:definition xml:lang="en">Research scholars and fellows, such as PhD students holding a fellowship.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Scholarship -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Scholarship">
+        <rdfs:label xml:lang="en">scholarship</rdfs:label>
+        <rdfs:label xml:lang="hi">छात्रवृत्ति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A sum paid to a student on merit or need.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#School -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#School">
+        <rdfs:label xml:lang="en">school</rdfs:label>
+        <rdfs:label xml:lang="hi">विद्यालय</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Institution"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A school.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#SchoolBoard -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#SchoolBoard">
+        <rdfs:label xml:lang="en">school board</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StatutoryBody"/>
+        <skos:definition xml:lang="en">A board that affiliates schools and conducts school examinations.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#SchoolOrganisation -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#SchoolOrganisation">
+        <rdfs:label xml:lang="en">school organisation</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StatutoryBody"/>
+        <skos:definition xml:lang="en">An autonomous body that runs schools.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ScientistGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ScientistGroup">
+        <rdfs:label xml:lang="en">scientist group</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StaffGroup"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">Scientists and technical staff of research councils and laboratories.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Semester -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Semester">
+        <rdfs:label xml:lang="en">semester</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Event"/>
+        <skos:definition xml:lang="en">A term of the academic calendar, with its start and end dates.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#StudentGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#StudentGroup">
+        <rdfs:label xml:lang="en">student group</rdfs:label>
+        <rdfs:label xml:lang="hi">छात्र समूह</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#TargetGroup"/>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">Students or candidates, such as school students or applicants for an examination.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#TeacherGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#TeacherGroup">
+        <rdfs:label xml:lang="en">teacher group</rdfs:label>
+        <rdfs:label xml:lang="hi">शिक्षक समूह</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#StaffGroup"/>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">Teachers of schools, colleges or universities.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#University -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#University">
+        <rdfs:label xml:lang="en">university</rdfs:label>
+        <rdfs:label xml:lang="hi">विश्वविद्यालय</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Institution"/>
+        <skos:definition xml:lang="en">A university.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+

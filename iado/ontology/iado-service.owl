@@ -1,0 +1,301 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:org="http://www.w3.org/ns/org#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#"
+     xmlns:prov="http://www.w3.org/ns/prov#">
+    <owl:Ontology rdf:about="https://w3id.org/iado/service">
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:modified>2026-12-18</dct:modified>
+        <dct:description xml:lang="en">Groups of employees and pensioners, career changes (appointment, promotion, transfer, deputation, retirement), vacancies and seniority lists, for any body that employs staff.</dct:description>
+        <dct:title xml:lang="en">IADO service: careers, posts and staff</dct:title>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/core"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0/service"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#advertises -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#advertises">
+        <rdfs:label xml:lang="en">advertises</rdfs:label>
+        <skos:definition xml:lang="en">A vacancy that the provision advertises.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#Provision"/>
+        <rdfs:range rdf:resource="https://w3id.org/iado#Vacancy"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#concernsPerson -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#concernsPerson">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="en">concerns person</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">The person whose career changes.</skos:definition>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Person"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#CareerChange"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#concernsPost -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#concernsPost">
+        <rdfs:label xml:lang="en">concerns post</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">The post that the career change concerns: the post the person takes up, or leaves on retirement.</skos:definition>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/org#Post"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#CareerChange"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#holdsPost -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#holdsPost">
+        <rdfs:label xml:lang="en">holds post</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">A post the person holds.</skos:definition>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/org#Post"/>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Person"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#makes -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#makes">
+        <rdfs:label xml:lang="en">makes</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">A career change that the provision makes.</skos:definition>
+        <rdfs:range rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#Provision"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#vacantPost -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#vacantPost">
+        <rdfs:label xml:lang="en">vacant post</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">The post that is vacant.</skos:definition>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/org#Post"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#Vacancy"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#numberOfPosts -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iado#numberOfPosts">
+        <rdfs:label xml:lang="en">number of posts</rdfs:label>
+        <skos:definition xml:lang="en">How many posts are vacant.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#Vacancy"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iado#recruitmentMode -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iado#recruitmentMode">
+        <rdfs:label xml:lang="en">recruitment mode</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">How the post is filled: direct recruitment, deputation, promotion or a mix.</skos:definition>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#Vacancy"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#AdditionalCharge -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#AdditionalCharge">
+        <rdfs:label xml:lang="en">additional charge</rdfs:label>
+        <rdfs:label xml:lang="hi">अतिरिक्त प्रभार</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <skos:definition xml:lang="en">A person holds another post in addition to their own for a period.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Appointment -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Appointment">
+        <rdfs:label xml:lang="en">appointment</rdfs:label>
+        <rdfs:label xml:lang="hi">नियुक्ति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <skos:definition xml:lang="en">A person is appointed to a post, including a seat on a committee.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#CareerChange -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#CareerChange">
+        <rdfs:label xml:lang="en">career change</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Event"/>
+        <skos:definition xml:lang="en">An event in a person&apos;s service that a provision makes: an appointment, promotion, transfer, deputation, additional charge, reversion or retirement, linking the person and a post. It starts on the provision&apos;s effective date and, for a fixed term such as a seat on a committee, ends on the provision&apos;s effectiveUntil.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Deputation -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Deputation">
+        <rdfs:label xml:lang="en">deputation</rdfs:label>
+        <rdfs:label xml:lang="hi">प्रतिनियुक्ति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A person is lent to another body for a period.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#PensionerGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#PensionerGroup">
+        <rdfs:label xml:lang="en">pensioner group</rdfs:label>
+        <rdfs:label xml:lang="hi">पेंशनभोगी समूह</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#TargetGroup"/>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">Pensioners and family pensioners.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Promotion -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Promotion">
+        <rdfs:label xml:lang="en">promotion</rdfs:label>
+        <rdfs:label xml:lang="hi">पदोन्नति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <skos:definition xml:lang="en">A person moves to a higher post or pay level.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Retirement -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Retirement">
+        <rdfs:label xml:lang="en">retirement</rdfs:label>
+        <rdfs:label xml:lang="hi">सेवानिवृत्ति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A person leaves service on reaching the age of retirement or voluntarily.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Reversion -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Reversion">
+        <rdfs:label xml:lang="en">reversion</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">A person returns to a lower or the original post.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#SeniorityList -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#SeniorityList">
+        <rdfs:label xml:lang="en">seniority list</rdfs:label>
+        <rdfs:label xml:lang="hi">वरिष्ठता सूची</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#PublishedList"/>
+        <skos:definition xml:lang="en">A list of the holders of a post or cadre in order of seniority.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#StaffGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#StaffGroup">
+        <rdfs:label xml:lang="en">staff group</rdfs:label>
+        <rdfs:label xml:lang="hi">कर्मचारी समूह</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#TargetGroup"/>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">Employees of one or more bodies, such as Central Government employees, employees of a public sector bank or the staff of a council.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Transfer -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Transfer">
+        <rdfs:label xml:lang="en">transfer</rdfs:label>
+        <rdfs:label xml:lang="hi">स्थानांतरण</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#CareerChange"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">A person moves to another post or place at the same level.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Vacancy -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Vacancy">
+        <rdfs:label xml:lang="en">vacancy</rdfs:label>
+        <rdfs:label xml:lang="hi">रिक्ति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#RegulatedItem"/>
+        <skos:definition xml:lang="en">Posts that a provision advertises, with their number and mode of recruitment. A vacancy keeps its identity across documents: a corrigendum may change its last date or its number of posts. Who may apply is given by the provision&apos;s group.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+

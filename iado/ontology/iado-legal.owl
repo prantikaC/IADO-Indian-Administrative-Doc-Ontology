@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:org="http://www.w3.org/ns/org#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#">
+    <owl:Ontology rdf:about="https://w3id.org/iado/legal">
+        <dct:modified>2026-12-16</dct:modified>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:description xml:lang="en">Acts, statutory rules, regulations, policies, handbooks and guidelines under which administrative documents are issued, and their numbered parts, which documents cite, clarify and amend. Optional: the core does not depend on this module. It records what instruments exist and which of their parts a document changes; it does not record whether an instrument is legally valid or in force.</dct:description>
+        <dct:title xml:lang="en">IADO legal: legal instruments and their parts</dct:title>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/core"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0/legal"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#issuedUnder -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#issuedUnder">
+        <rdfs:label xml:lang="en">issued under</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">The legal instrument, or the part of one, under which the document is issued.</skos:definition>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#AdministrativeDocument"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/iado#LegalInstrument"/>
+                    <rdf:Description rdf:about="https://w3id.org/iado#LegalInstrumentPart"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#partOfInstrument -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iado#partOfInstrument">
+        <rdfs:label xml:lang="en">part of instrument</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">The instrument of which this is a part.</skos:definition>
+        <rdfs:range rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iado#LegalInstrumentPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/ns/org#Organization -->
+
+    <rdf:Description rdf:about="http://www.w3.org/ns/org#Organization">
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#LegalInstrumentPart"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#Act -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Act">
+        <rdfs:label xml:lang="en">act</rdfs:label>
+        <rdfs:label xml:lang="hi">अधिनियम</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">A law passed by Parliament or a state legislature.</skos:definition>
+        <skos:example xml:lang="en">Foreign Trade (Development and Regulation) Act, 1992; Insurance Act, 1938; Right to Information Act, 2005.</skos:example>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Guideline -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Guideline">
+        <rdfs:label xml:lang="en">guideline</rdfs:label>
+        <rdfs:label xml:lang="hi">दिशानिर्देश</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <skos:definition xml:lang="en">Guidelines that a body issues to explain how a rule or scheme works.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Handbook -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Handbook">
+        <rdfs:label xml:lang="en">handbook</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">A book of procedures issued with a policy or rules, such as the Handbook of Procedures of the Foreign Trade Policy or a manual of procurement.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#LegalInstrument -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#LegalInstrument">
+        <rdfs:label xml:lang="en">legal instrument</rdfs:label>
+        <rdfs:label xml:lang="hi">विधिक लिखत</rdfs:label>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">An act, set of statutory rules, regulation, policy, handbook or guideline under which administrative documents are issued and which documents may amend. It is cited as a whole or by its parts. Identity: the instrument is the work, which stays the same through its amendments; its versions over time are not separate instruments, and its text on a date follows from the text amendments made to its parts.</skos:definition>
+        <skos:example xml:lang="en">Foreign Trade Policy 2023; IRDAI (Insurance Products) Regulations, 2024; Central Civil Services (Leave) Rules, 1972; General Financial Rules, 2017.</skos:example>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#LegalInstrumentPart -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#LegalInstrumentPart">
+        <rdfs:label xml:lang="en">legal instrument part</rdfs:label>
+        <skos:example xml:lang="en">Rule 54 of the CCS (Pension) Rules, 1972; paragraph 2.53 of the Foreign Trade Policy 2023; Schedule I of the ITC(HS) import policy.</skos:example>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">A numbered part of a legal instrument, such as a chapter, section, rule, paragraph, clause or schedule, as it can be cited or amended. Its kind is given by iado:hasPartKind. Identity: a part belongs to the instrument as a work, not to one version of it, so paragraph 2.53 stays the same part when a document changes its words; each change is a text amendment that targets the part.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Policy -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Policy">
+        <rdfs:label xml:lang="en">policy</rdfs:label>
+        <rdfs:label xml:lang="hi">नीति</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <skos:definition xml:lang="en">A national or sectoral policy, such as the Foreign Trade Policy.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Regulation -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Regulation">
+        <rdfs:label xml:lang="en">regulation</rdfs:label>
+        <rdfs:label xml:lang="hi">विनियम</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">Regulations that a statutory body makes under its act.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#StatutoryRules -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#StatutoryRules">
+        <rdfs:label xml:lang="en">statutory rules</rdfs:label>
+        <rdfs:label xml:lang="hi">सांविधिक नियम</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#LegalInstrument"/>
+        <skos:definition xml:lang="en">Rules made by the government under an act, such as service, leave, pension or financial rules.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#AdministrativeDocument"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#Condition"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#ContactPoint"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#DocumentPart"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#Event"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#EvidenceSpan"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#GovernmentScheme"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#LegalInstrument"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#LegalInstrumentPart"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#Provision"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#PublishedList"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#RegulatedItem"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#SourceCopy"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#SourceDocument"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#TargetGroup"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#TextAmendment"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#Topic"/>
+            <rdf:Description rdf:about="https://w3id.org/iado#Value"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+

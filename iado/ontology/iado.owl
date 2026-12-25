@@ -1,0 +1,165 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vann="http://purl.org/vocab/vann/">
+    <owl:Ontology rdf:about="https://w3id.org/iado">
+        <dct:creator>Prantika Chakraborty</dct:creator>
+        <dct:modified>2026-12-18</dct:modified>
+        <vann:preferredNamespacePrefix>iado</vann:preferredNamespacePrefix>
+        <dct:creator>Debarshi Kumar Sanyal</dct:creator>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:title xml:lang="en">IADO: Indian Administrative Documents Ontology</dct:title>
+        <vann:preferredNamespaceUri>https://w3id.org/iado#</vann:preferredNamespaceUri>
+        <dct:publisher>Indian Association for the Cultivation of Science, Kolkata</dct:publisher>
+        <dct:description xml:lang="en">Administrative documents of Indian public bodies, their forms, subject domains, provisions, the values they set, how later provisions change earlier ones with or without saying so, and the source text behind each fact. The core imports nothing; each domain module, and the optional legal module, imports the core.</dct:description>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <rdfs:seeAlso rdf:resource="https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/core"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/education"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/events"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/finance"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/governance"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/insurance"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/legal"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/pay"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/service"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/trade"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/publisher"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#Campaign -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Campaign">
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#CareerChange"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#CareerChange -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#CareerChange">
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Competition"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Conference"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Examination"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Exhibition"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Interview"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Observance"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Training"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Visit"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iado#Workshop"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#Competition -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Competition"/>
+    
+
+
+    <!-- https://w3id.org/iado#Conference -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Conference"/>
+    
+
+
+    <!-- https://w3id.org/iado#Examination -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Examination"/>
+    
+
+
+    <!-- https://w3id.org/iado#Exhibition -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Exhibition"/>
+    
+
+
+    <!-- https://w3id.org/iado#Interview -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Interview"/>
+    
+
+
+    <!-- https://w3id.org/iado#Observance -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Observance"/>
+    
+
+
+    <!-- https://w3id.org/iado#Training -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Training"/>
+    
+
+
+    <!-- https://w3id.org/iado#Visit -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Visit"/>
+    
+
+
+    <!-- https://w3id.org/iado#Workshop -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Workshop"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+

@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:org="http://www.w3.org/ns/org#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#"
+     xmlns:prov="http://www.w3.org/ns/prov#">
+    <owl:Ontology rdf:about="https://w3id.org/iado/pay">
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:modified>2026-12-15</dct:modified>
+        <dct:title xml:lang="en">IADO pay, allowances and pension</dct:title>
+        <dct:description xml:lang="en">Pay, allowances, pension, leave and other benefits of employees and pensioners.</dct:description>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <owl:imports rdf:resource="https://w3id.org/iado/core"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0/pay"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iado#Allowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Allowance">
+        <rdfs:label xml:lang="en">allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">A sum paid in addition to pay for a stated purpose.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#ChildrenEducationAllowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#ChildrenEducationAllowance">
+        <rdfs:label xml:lang="en">children education allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">बाल शिक्षा भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <skos:definition xml:lang="en">An allowance towards the school fees of an employee&apos;s children.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#DailyAllowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#DailyAllowance">
+        <rdfs:label xml:lang="en">daily allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">दैनिक भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">A daily sum for food and stay during a journey on duty (the DA of TA/DA).</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#DearnessAllowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#DearnessAllowance">
+        <rdfs:label xml:lang="en">dearness allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">महंगाई भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <vs:term_status>stable</vs:term_status>
+        <skos:definition xml:lang="en">An allowance that offsets inflation, set as a percentage of basic pay.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#DearnessRelief -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#DearnessRelief">
+        <rdfs:label xml:lang="en">dearness relief</rdfs:label>
+        <rdfs:label xml:lang="hi">महंगाई राहत</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">Relief paid to pensioners to offset inflation, set as a percentage of basic pension.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Gratuity -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Gratuity">
+        <rdfs:label xml:lang="en">gratuity</rdfs:label>
+        <rdfs:label xml:lang="hi">उपदान</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">A lump sum paid on retirement or death.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#GroupInsurance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#GroupInsurance">
+        <rdfs:label xml:lang="en">group insurance</rdfs:label>
+        <rdfs:label xml:lang="hi">समूह बीमा</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">Insurance cover that employees receive as a benefit of service under a government scheme (iado:underScheme), such as CGEGIS. An insurance product sold on the market is iado:InsuranceProduct.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Honorarium -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Honorarium">
+        <rdfs:label xml:lang="en">honorarium</rdfs:label>
+        <rdfs:label xml:lang="hi">मानदेय</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">A one-time payment for work outside regular duties, such as examining or setting papers.</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#HouseRentAllowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#HouseRentAllowance">
+        <rdfs:label xml:lang="en">house rent allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">मकान किराया भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <skos:definition xml:lang="en">An allowance towards rent, set as a percentage of basic pay by class of city.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Leave -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Leave">
+        <rdfs:label xml:lang="en">leave</rdfs:label>
+        <rdfs:label xml:lang="hi">छुट्टी</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">Days of absence allowed with or without pay, such as earned leave or child care leave.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#LeaveTravelConcession -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#LeaveTravelConcession">
+        <rdfs:label xml:lang="en">leave travel concession</rdfs:label>
+        <rdfs:label xml:lang="hi">छुट्टी यात्रा रियायत</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <skos:definition xml:lang="en">Travel paid for an employee and family once in a block of years (LTC).</skos:definition>
+        <vs:term_status>unstable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#MedicalBenefit -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#MedicalBenefit">
+        <rdfs:label xml:lang="en">medical benefit</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">Medical treatment or its reimbursement, such as under CGHS.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Pay -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Pay">
+        <rdfs:label xml:lang="en">pay</rdfs:label>
+        <rdfs:label xml:lang="hi">वेतन</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <skos:definition xml:lang="en">The salary of a post or pay level, as fixed by a pay commission.</skos:definition>
+        <vs:term_status>stable</vs:term_status>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#Pension -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#Pension">
+        <rdfs:label xml:lang="en">pension</rdfs:label>
+        <rdfs:label xml:lang="hi">पेंशन</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Entitlement"/>
+        <vs:term_status>testing</vs:term_status>
+        <skos:definition xml:lang="en">A monthly sum paid to a retired employee or to the family.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#TransportAllowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#TransportAllowance">
+        <rdfs:label xml:lang="en">transport allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">परिवहन भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <vs:term_status>unstable</vs:term_status>
+        <skos:definition xml:lang="en">An allowance for daily travel between home and office.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#TravellingAllowance -->
+
+    <owl:Class rdf:about="https://w3id.org/iado#TravellingAllowance">
+        <rdfs:label xml:lang="en">travelling allowance</rdfs:label>
+        <rdfs:label xml:lang="hi">यात्रा भत्ता</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iado#Allowance"/>
+        <skos:definition xml:lang="en">Fare and related costs of a journey on duty (TA), including the class of travel.</skos:definition>
+        <vs:term_status>testing</vs:term_status>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+

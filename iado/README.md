@@ -90,7 +90,7 @@ except education, which also imports service.
 
 | folder | what |
 |---|---|
-| `ontology/` | `iado.ttl` (umbrella), `iado-core.ttl`, the eight field modules, `iado-align.ttl` |
+| `ontology/` | `iado.ttl` (umbrella), `iado-core.ttl`, the eight field modules, `iado-align.ttl`; each also in RDF/XML (`.owl`, written from the Turtle file by `scripts/make_docs.py`) |
 | `rules/` | the SPARQL update rules |
 | `shapes/` | SHACL shapes S1 to S24 |
 | `cqs/` | competency questions: each query file states the general question (`# CQn`) and the parameters its test fixes (`# Test:`); `expected.json` holds the expected rows; design checks |
@@ -98,8 +98,8 @@ except education, which also imports service.
 | `kg/` | a curated knowledge graph of 15 dev-split documents on different subjects, with quotes and checksums (see `kg/README.md`) |
 | `tests/` | `owl/` (consistency and entailment), `rules/` (rule behaviour), `negative.ttl` (data each shape must reject) |
 | `data/` | `sources.tsv`: each source document of the examples, with its path in the corpus folder and its SHA-256; `cq-sample/`: the clustering of the notices and the two samples drawn from it for the competency questions, with the scripts (see its README) |
-| `docs/` | `iado-explorer.html`: one offline page to browse every term, diagram and example, and to collect comments; `status.md`: end dates and the status truth table; `example-audit.md`: each example checked against its source; `coverage.md`: what the examples cover, by body; `term-evidence.tsv`: where each term is used, and its `vs:term_status` |
-| `scripts/` | `make_iado_explorer.py` (builds the explorer page), `check_iado.py` (runs every check, writes `reports/check_<date>.md`), `term_evidence.py`, `coverage_matrix.py`, `check_example_sources.py` (write or check the files in `docs/`), `derive_snapshot.py` (data plus derived triples as of a date), `make_sources_table.py` (writes `data/sources.tsv`), `make_release.py` (builds the release archive with a checksum manifest) |
+| `docs/` | `reference/`: the reference documentation (WIDOCO), every class and property with its definition, domain and range; `iado-explorer.html`: one offline page to browse every term, diagram and example, and to collect comments; `status.md`: end dates and the status truth table; `example-audit.md`: each example checked against its source; `coverage.md`: what the examples cover, by body; `term-evidence.tsv`: where each term is used, and its `vs:term_status` |
+| `scripts/` | `make_iado_explorer.py` (builds the explorer page), `check_iado.py` (runs every check, writes `reports/check_<date>.md`), `term_evidence.py`, `coverage_matrix.py`, `check_example_sources.py` (write or check the files in `docs/`), `derive_snapshot.py` (data plus derived triples as of a date), `make_sources_table.py` (writes `data/sources.tsv`), `make_release.py` (builds the release archive with a checksum manifest), `make_docs.py` (writes the RDF/XML copies of the modules, checks them axiom by axiom against the Turtle files, and builds `docs/reference/` with WIDOCO) |
 | `reports/` | the latest check report, and `examples_inferred.ttl`, the examples with what the rules derive |
 | `void.ttl` | VoID and DCAT description of the release: the ontology, the example graphs and the knowledge graph, with licences, triple counts and download locations |
 

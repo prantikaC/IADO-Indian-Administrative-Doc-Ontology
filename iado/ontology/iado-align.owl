@@ -1,0 +1,646 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+     xml:base="http://www.semanticweb.org/owl/owlapi/turtle"
+     xmlns:schema="https://schema.org/"
+     xmlns:qudt="http://qudt.org/schema/qudt/"
+     xmlns:eli="http://data.europa.eu/eli/ontology#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:org="http://www.w3.org/ns/org#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:frbr="http://purl.org/vocab/frbr/core#"
+     xmlns:lkif="http://www.estrellaproject.org/lkif-core/norm.owl#"
+     xmlns:iado="https://w3id.org/iado#"
+     xmlns:dct="http://purl.org/dc/terms/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:dul="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
+     xmlns:odrl="http://www.w3.org/ns/odrl/2/"
+     xmlns:prov="http://www.w3.org/ns/prov#">
+    <owl:Ontology rdf:about="https://w3id.org/iado/align">
+        <dct:modified>2026-12-18</dct:modified>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dct:description xml:lang="en">Aligns IADO to ELI 1.5, DOLCE+DnS Ultralite, PROV-O, W3C ORG and DCMI Terms by subclass and subproperty axioms, and records non-logical cross-references (rdfs:seeAlso) to QUDT, FRBR core, Web Annotation and schema.org. The external terms it uses are declared here and linked to their vocabulary with rdfs:isDefinedBy; the vocabularies themselves are not imported, so this module and its import closure stay OWL 2 DL (ELI, PROV-O, ORG and QUDT are not OWL 2 DL as published).</dct:description>
+        <dct:title xml:lang="en">IADO alignment module</dct:title>
+        <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <owl:imports rdf:resource="https://w3id.org/iado"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/iado/1.0.0/align"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#note -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#note"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#based_on -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#based_on">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#changes -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#changes">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#cites -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#cites">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#has_part -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#has_part">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#is_part_of -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#is_part_of">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#refers_to -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#refers_to">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#repeals -->
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/eli/ontology#repeals">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasDerivedFrom -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasGeneratedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasGeneratedBy">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasInfluencedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasInfluencedBy">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasRevisionOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasRevisionOf">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iado#cites -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#cites">
+        <skos:note xml:lang="en">A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression, and most administrative documents are not legislation.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#cites"/>
+        <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/eli/ontology#refers_to"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#corrects -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#corrects">
+        <skos:note xml:lang="en">Not a subproperty of eli:corrects: ELI defines it as a change with no legal effect, while corrigenda of administrative documents often change a figure.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#corrects"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasRevisionOf"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#evidenceIn -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#evidenceIn">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasDerivedFrom"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#forwards -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#forwards">
+        <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/eli/ontology#refers_to"/>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#transposes"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/legislationApplies"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#hasPart -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#hasPart">
+        <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/eli/ontology#has_part"/>
+        <rdfs:seeAlso rdf:resource="http://purl.org/dc/terms/hasPart"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#issuedUnder -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#issuedUnder">
+        <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/eli/ontology#based_on"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#partOfDocument -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#partOfDocument">
+        <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/eli/ontology#is_part_of"/>
+        <rdfs:seeAlso rdf:resource="http://purl.org/dc/terms/isPartOf"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#replaces -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#replaces">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasRevisionOf"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#revises -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#revises">
+        <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/eli/ontology#changes"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/legislationChanges"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#wasClassifiedBy -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#wasClassifiedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasInfluencedBy"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#wasExtractedBy -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#wasExtractedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasGeneratedBy"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#wasReviewedBy -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#wasReviewedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasInfluencedBy"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#wasValidatedBy -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#wasValidatedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasInfluencedBy"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#id_local -->
+
+    <owl:DatatypeProperty rdf:about="http://data.europa.eu/eli/ontology#id_local">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/issued -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/issued">
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iado#issueDate -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#issueDate">
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#date_document"/>
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/issued"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#Format -->
+
+    <owl:Class rdf:about="http://data.europa.eu/eli/ontology#Format">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:Class>
+    
+
+
+    <!-- http://data.europa.eu/eli/ontology#LegalResource -->
+
+    <owl:Class rdf:about="http://data.europa.eu/eli/ontology#LegalResource">
+        <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/eli/ontology"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection">
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event">
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject">
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Norm -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Norm">
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Plan -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Plan">
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Project -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Project">
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/org#Organization -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/org#Organization">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/org"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Entity -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iado#AdministrativeDocument -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#AdministrativeDocument">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject"/>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <skos:note xml:lang="en">Not a subclass of eli:LegalResource: most administrative documents (office memoranda, circulars, press releases) are not legislation; legal instruments are (iado:LegalInstrument).</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#LegalResource"/>
+        <rdfs:seeAlso rdf:resource="http://purl.org/vocab/frbr/core#Work"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/DigitalDocument"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#Committee -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Committee">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#Organization"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#DocumentPart -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#DocumentPart">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#Event -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#Event">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/Event"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#GovernmentScheme -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#GovernmentScheme">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Plan"/>
+        <skos:note xml:lang="en">schema:FundingScheme covers funding schemes only; a government scheme may also give benefits that are not grants.</skos:note>
+        <rdfs:seeAlso rdf:resource="https://schema.org/FundingScheme"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#LegalInstrument -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#LegalInstrument">
+        <rdfs:subClassOf rdf:resource="http://data.europa.eu/eli/ontology#LegalResource"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#LegalInstrumentPart -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#LegalInstrumentPart">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#ResearchProject -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#ResearchProject">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Project"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/ResearchProject"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#SourceCopy -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#SourceCopy">
+        <rdfs:subClassOf rdf:resource="http://data.europa.eu/eli/ontology#Format"/>
+        <rdfs:seeAlso rdf:resource="http://purl.org/vocab/frbr/core#Manifestation"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://w3id.org/iado#TargetGroup -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#TargetGroup">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="https://w3id.org/iado#amount">
+        <rdfs:seeAlso rdf:resource="http://qudt.org/schema/qudt/numericValue"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/value"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Vacancy">
+        <rdfs:seeAlso rdf:resource="https://schema.org/JobPosting"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#email">
+        <rdfs:seeAlso rdf:resource="https://schema.org/email"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#startDate">
+        <rdfs:seeAlso rdf:resource="https://schema.org/startDate"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#effectiveUntil">
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#date_no_longer_in_force"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#effectiveFrom">
+        <skos:note xml:lang="en">ELI&apos;s dates describe a whole legal resource; iado:effectiveFrom describes one provision.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#date_applicability"/>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#first_date_entry_in_force"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#SourceDocument">
+        <rdfs:seeAlso rdf:resource="http://purl.org/vocab/frbr/core#Expression"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Value">
+        <skos:note xml:lang="en">Not a subclass: a value may be text, such as an import policy or a class of travel, and it carries its own group, conditions, place and dates.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://qudt.org/schema/qudt/QuantityValue"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/PropertyValue"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#hasSourceCopy">
+        <skos:note xml:lang="en">Not a subproperty: ELI links an expression to its format, while a source copy may be a scan or transcription made by a third party.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#is_embodied_by"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#telephone">
+        <rdfs:seeAlso rdf:resource="https://schema.org/telephone"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#RegulatedItem">
+        <rdfs:seeAlso rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Parameter"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://purl.org/dc/terms/spatial">
+        <skos:note xml:lang="en">IADO gives the place on the provision, ELI on the legal resource.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#relevant_for"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Degree">
+        <rdfs:seeAlso rdf:resource="https://schema.org/EducationalOccupationalCredential"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#EvidenceSpan">
+        <skos:note xml:lang="en">Not a subclass: an evidence span holds the quoted words and their source copy, a Web Annotation selector only locates text.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/oa#TextQuoteSelector"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#School">
+        <rdfs:seeAlso rdf:resource="https://schema.org/School"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#CareerChange">
+        <skos:note xml:lang="en">Not a subclass: org:Membership relates an agent to an organisation, while a career change relates a person to a post.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/org#Membership"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#hasAmendmentOperation">
+        <skos:note xml:lang="en">The operations Substitute, Insert, Omit and Renumber correspond to the textual modification types of Akoma Ntoso (substitution, insertion, repeal, renumbering).</skos:note>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Course">
+        <rdfs:seeAlso rdf:resource="https://schema.org/Course"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#organisedBy">
+        <rdfs:seeAlso rdf:resource="https://schema.org/organizer"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Prohibitive">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/odrl/2/Prohibition"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#offeredBy">
+        <rdfs:seeAlso rdf:resource="https://schema.org/provider"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#concernsPerson">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/org#member"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Ministry">
+        <rdfs:seeAlso rdf:resource="https://schema.org/GovernmentOrganization"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#supersedes">
+        <skos:note xml:lang="en">A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression, and most administrative documents are not legislation.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#repeals"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Permissive">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/odrl/2/Permission"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#endDate">
+        <rdfs:seeAlso rdf:resource="https://schema.org/endDate"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#expiryDate">
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#date_no_longer_in_force"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/expires"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#entryIntoForceDate">
+        <skos:note xml:lang="en">A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#first_date_entry_in_force"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#underwrittenBy">
+        <rdfs:seeAlso rdf:resource="https://schema.org/provider"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#topicClass">
+        <rdfs:seeAlso rdf:resource="http://purl.org/dc/terms/subject"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#ContactPoint">
+        <rdfs:seeAlso rdf:resource="https://schema.org/ContactPoint"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#hasUnit">
+        <rdfs:seeAlso rdf:resource="http://qudt.org/schema/qudt/unit"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/unitCode"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#Mandatory">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/odrl/2/Duty"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#TradedGood">
+        <rdfs:seeAlso rdf:resource="https://schema.org/Product"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#concernsPost">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/org#holds"/>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/org#role"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#University">
+        <rdfs:seeAlso rdf:resource="https://schema.org/CollegeOrUniversity"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#issuedBy">
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#passed_by"/>
+        <rdfs:seeAlso rdf:resource="https://schema.org/legislationPassedBy"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iado#documentNumber">
+        <skos:note xml:lang="en">A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression, and most administrative documents are not legislation.</skos:note>
+        <rdfs:seeAlso rdf:resource="http://data.europa.eu/eli/ontology#id_local"/>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+
