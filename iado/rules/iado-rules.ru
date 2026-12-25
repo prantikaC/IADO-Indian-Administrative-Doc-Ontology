@@ -68,8 +68,8 @@ WHERE  { ?n iado:hasProvision ?b . ?b iado:replaces|iado:withdraws ?x . ?x iado:
 
 # R5 implicit revision, value by value. Two values match when they have the same scope:
 #   - the same unit, the same base (percentOf) and the same period (paidPer);
-#   - the same SET of items set by their provisions, of groups (the value's own forGroup if stated, else its
-#     provision's appliesTo), of places (the value's own dct:spatial if stated, else its provision's) and of
+#   - the same SET of items set by their provisions, of groups (the value's own hasTargetGroup or applicableTo if
+#     stated, else its provision's applicableTo), of places (the value's own dct:spatial if stated, else its provision's) and of
 #     conditions (the value's own hasCondition together with its provision's hasCondition).
 # Sets are compared for equality, not overlap: a later rate for staff does not revise a rate that was for staff
 # and pensioners together, and a broader group does not revise a narrower one (no subsumption between groups).

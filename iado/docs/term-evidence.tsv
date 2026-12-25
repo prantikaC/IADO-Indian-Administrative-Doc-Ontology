@@ -105,15 +105,18 @@ TextAmendment	class	iado-core.ttl	yes	-	CQ45 CQ45b CQ45c	2	no	stable
 Topic	class	iado-core.ttl	yes	-	-	0	no	testing
 TradeAndExport	value	iado-core.ttl	yes	-	-	0	no	testing
 TradeNotice	class	iado-core.ttl	no	-	-	0	no	unstable
+Undetermined	value	iado-core.ttl	yes	-	-	1	yes	stable
 UnknownCondition	value	iado-core.ttl	no	-	-	2	yes	testing
 ValidationActivity	class	iado-core.ttl	no	-	-	0	no	unstable
 Value	class	iado-core.ttl	yes	-	CQ7 CQ8 CQ8b CQ9 CQ17 CQ20 CQ24 CQ25 CQ26 CQ32 CQ38 CQ44	10	yes	stable
+actionAssignedTo	object property	iado-core.ttl	yes	CQ11 CQ11b CQ36	-	0	no	stable
 actionText	datatype property	iado-core.ttl	yes	CQ7 CQ11 CQ11b CQ35 CQ36 CQ38 CQ44 CQ47	-	2	no	stable
 activityMethod	datatype property	iado-core.ttl	yes	-	-	0	no	testing
 address	datatype property	iado-core.ttl	yes	CQ37	-	0	no	stable
 addressedTo	object property	iado-core.ttl	yes	CQ3	-	0	no	stable
 administeredBy	object property	iado-core.ttl	yes	-	-	0	no	testing
 adopts	object property	iado-core.ttl	no	CQ10 CQ23 CQ24 CQ25	-	0	yes	testing
+allProvisionsRecorded	datatype property	iado-core.ttl	no	-	-	4	yes	testing
 amends	object property	iado-core.ttl	yes	-	-	2	yes	stable
 amendsTextOf	object property	iado-core.ttl	yes	CQ45 CQ45b CQ45c	-	2	yes	stable
 amount	datatype property	iado-core.ttl	yes	CQ7 CQ8 CQ8b CQ9 CQ17 CQ20 CQ25 CQ32 CQ38 CQ44	-	10	yes	stable
@@ -132,6 +135,7 @@ contactFor	object property	iado-core.ttl	yes	CQ12	-	0	no	stable
 copiedTo	object property	iado-core.ttl	yes	CQ3	-	0	no	stable
 corrects	object property	iado-core.ttl	no	CQ16 CQ19	-	2	yes	testing
 deadline	datatype property	iado-core.ttl	yes	CQ11 CQ11b CQ31 CQ47	-	0	no	stable
+deadlineAt	datatype property	iado-core.ttl	yes	CQ11 CQ11b	-	0	no	stable
 documentNumber	datatype property	iado-core.ttl	yes	CQ2	-	0	no	stable
 documentTitle	datatype property	iado-core.ttl	yes	-	-	0	no	testing
 effectiveFrom	datatype property	iado-core.ttl	yes	CQ7 CQ8 CQ8b CQ9 CQ10 CQ17 CQ19 CQ20 CQ25 CQ27 CQ30 CQ32 CQ38 CQ41 CQ42 CQ43	-	7	yes	stable
@@ -143,6 +147,7 @@ endedOn	datatype property	iado-core.ttl	yes	CQ7 CQ8 CQ8b CQ19 CQ20 CQ25 CQ38 CQ4
 entryIntoForceDate	datatype property	iado-core.ttl	no	-	-	0	yes	testing
 evidenceIn	object property	iado-core.ttl	yes	CQ22	-	0	no	stable
 exceptFor	object property	iado-core.ttl	no	CQ7 CQ38 CQ44	-	1	yes	testing
+exceptionTo	object property	iado-core.ttl	no	-	-	0	no	unstable
 expiryDate	datatype property	iado-core.ttl	no	-	-	0	yes	testing
 extends	object property	iado-core.ttl	no	-	-	1	yes	testing
 forwards	object property	iado-core.ttl	yes	CQ23	-	1	no	stable
@@ -189,8 +194,10 @@ percentOf	object property	iado-core.ttl	yes	CQ7 CQ8 CQ8b CQ9	-	2	yes	stable
 provisionOf	object property	iado-core.ttl	yes	CQ7 CQ8 CQ8b CQ9 CQ10 CQ14 CQ15 CQ16 CQ17 CQ20 CQ23 CQ24 CQ25 CQ35 CQ36 CQ38 CQ42 CQ44	-	1	yes	stable
 publishes	object property	iado-core.ttl	yes	CQ47	-	0	yes	stable
 quotedText	datatype property	iado-core.ttl	yes	CQ22 CQ29	-	0	no	stable
+readWith	object property	iado-core.ttl	no	-	-	0	no	unstable
 regulates	object property	iado-core.ttl	yes	CQ7 CQ8 CQ8b CQ9 CQ17 CQ24 CQ26 CQ38 CQ44 CQ48	-	9	yes	stable
 replaces	object property	iado-core.ttl	yes	CQ15 CQ16 CQ19 CQ43 CQ47	-	7	yes	stable
+requiresRatificationBy	object property	iado-core.ttl	no	-	-	0	no	unstable
 respondVia	datatype property	iado-core.ttl	yes	CQ12 CQ35 CQ36 CQ47	-	0	no	stable
 reviewOutcome	datatype property	iado-core.ttl	yes	-	-	0	no	testing
 revises	object property	iado-core.ttl	yes	CQ5 CQ16	-	3	no	stable
@@ -201,6 +208,7 @@ softwareVersion	datatype property	iado-core.ttl	yes	-	-	0	no	testing
 sourceURL	datatype property	iado-core.ttl	yes	-	-	0	no	testing
 startDate	datatype property	iado-core.ttl	yes	CQ16 CQ33 CQ36	-	0	no	stable
 startOffset	datatype property	iado-core.ttl	no	-	-	0	no	unstable
+statedPreviousAmount	datatype property	iado-core.ttl	yes	-	-	0	no	testing
 statusDate	datatype property	iado-core.ttl	yes	CQ13	-	2	yes	stable
 statusDerived	datatype property	iado-core.ttl	yes	-	-	1	yes	stable
 supersedes	object property	iado-core.ttl	yes	CQ5	-	3	yes	stable

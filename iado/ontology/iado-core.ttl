@@ -347,6 +347,9 @@ iado:Lapsed a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:Docu
     skos:definition "Every provision ended by its own term and none was replaced, corrected or withdrawn. R8 gives this status only to a document marked iado:allProvisionsRecorded."@en .
 iado:Ended a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "ended"@en ;
     skos:definition "No provision applies any more: some were replaced, corrected or withdrawn and the rest ended by their own term. R8 gives this status only to a document marked iado:allProvisionsRecorded."@en .
+iado:Undetermined a owl:NamedIndividual, iado:DocumentStatus ;
+ skos:inScheme iado:DocumentStatuses ; rdfs:label "undetermined"@en ;
+ skos:definition "The available record is insufficient to determine the status. R8 uses this conservative result for citation stubs and for any missing provision start after date derivation."@en .
 
 #################################################################
 # Document properties
@@ -360,6 +363,18 @@ iado:issuedBy a owl:ObjectProperty ;
 iado:signedBy a owl:ObjectProperty ;
     rdfs:label "signed by"@en ; skos:definition "The post whose holder signed the document, such as Under Secretary to the Government of India."@en ;
     rdfs:domain iado:AdministrativeDocument ; rdfs:range org:Post .
+iado:actionAssignedTo a owl:ObjectProperty ;
+ rdfs:domain iado:Provision ; rdfs:range [ a owl:Class ; owl:unionOf (prov:Agent org:Post iado:TargetGroup) ] ;
+ rdfs:label "action assigned to"@en ;
+ skos:definition "The agent, post or group asked or instructed to perform the action in this provision. Neither receipt of a copy nor being affected by the action entails this relation."@en .
+iado:deadlineAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+ rdfs:domain iado:Provision ; rdfs:range xsd:dateTime ; rdfs:label "deadline at"@en ;
+ skos:definition "A time-specific deadline for an action. Preserve the local time without an offset when the zone is unspecified. If deadline is also supplied it denotes the same local calendar day."@en .
+iado:requiresRatificationBy a owl:ObjectProperty ;
+    rdfs:label "requires ratification by"@en ;
+    rdfs:domain iado:Provision ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( org:Organization org:Post ) ] ;
+    skos:definition "The body or post whose ratification a provision expressly requires. The requirement alone establishes neither ratification nor the date of its occurrence."@en .
 iado:signatory a owl:ObjectProperty ;
     rdfs:label "signatory"@en ; skos:definition "The person who signed the document, when the document names them."@en ;
     rdfs:domain iado:AdministrativeDocument ; rdfs:range prov:Person .
@@ -443,6 +458,10 @@ iado:statusDate a owl:DatatypeProperty ;
 iado:statusDerived a owl:DatatypeProperty ;
     rdfs:label "status derived"@en ;
     skos:definition "True when the document's status and status date were derived by rule R8 rather than stated in the data. A rerun of the rules replaces a derived status and keeps a stated one."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:boolean .
+iado:allProvisionsRecorded a owl:DatatypeProperty ;
+    rdfs:label "all provisions recorded"@en ;
+    skos:definition "True when every provision of the document has been entered in the graph. Rule R8 gives the statuses FullySuperseded, Lapsed and Ended only to a document so marked; otherwise a provision that was not entered may still apply, and the status is Undetermined. Asserted by the curator, never derived."@en ;
     rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:boolean .
 iado:knownOnlyByCitation a owl:DatatypeProperty ;
     rdfs:label "known only by citation"@en ; skos:definition "True for a document or provision known only because another document cites it."@en ;
@@ -597,9 +616,19 @@ iado:conflictsWith a owl:ObjectProperty, owl:SymmetricProperty ;
     rdfs:label "conflicts with"@en ;
     skos:definition "Two values with the same scope, the same effective date and the same issue date give a different amount or wording, so neither can be said to revise the other. Derived by rule R5 and reported by shape S20; it usually points to an extraction error or to a corrigendum that is not in the corpus."@en ;
     rdfs:domain iado:Value ; rdfs:range iado:Value .
+iado:statedPreviousAmount a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "stated previous amount"@en ;
+    skos:definition "The earlier amount that the document itself gives for the value it revises, as in \"from the existing rate of 38% to 42%\", in the same unit, base and period as the value. It records what the text says, not a link: shape S24 compares it with the amount of the predecessor that rule R5 infers, and a difference points to an intervening order that is missing."@en ;
+    rdfs:domain iado:Value ; rdfs:range xsd:decimal .
 iado:keepsApplicable a owl:ObjectProperty ;
     rdfs:label "keeps applicable"@en ; skos:definition "The provision says that an earlier provision continues to apply (a savings clause)."@en ;
     rdfs:domain iado:Provision ; rdfs:range iado:Provision .
+iado:readWith a owl:ObjectProperty ; rdfs:subPropertyOf iado:cites ;
+ rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:AdministrativeDocument ;
+ rdfs:label "read with"@en ; skos:definition "The issuing document explicitly directs the reader to interpret it together with the cited document. The direction runs from the instruction to its reference."@en .
+iado:exceptionTo a owl:ObjectProperty ;
+ rdfs:domain iado:Provision ; rdfs:range iado:Provision ;
+ rdfs:label "exception to"@en ; skos:definition "The subject provision states an exception to the object provision for the scope specified by the subject. This link alone does not terminate the general provision."@en .
 iado:adopts a owl:ObjectProperty ;
     rdfs:label "adopts"@en ; skos:definition "The provision applies a provision of another body to its own group, as when a council extends a Department of Expenditure rate to its staff."@en ;
     rdfs:domain iado:Provision ; rdfs:range iado:Provision .
@@ -945,15 +974,18 @@ iado:TextAmendment vs:term_status "stable" .
 iado:Topic vs:term_status "testing" .
 iado:TradeAndExport vs:term_status "testing" .
 iado:TradeNotice vs:term_status "unstable" .
+iado:Undetermined vs:term_status "stable" .
 iado:UnknownCondition vs:term_status "testing" .
 iado:ValidationActivity vs:term_status "unstable" .
 iado:Value vs:term_status "stable" .
+iado:actionAssignedTo vs:term_status "stable" .
 iado:actionText vs:term_status "stable" .
 iado:activityMethod vs:term_status "testing" .
 iado:address vs:term_status "stable" .
 iado:addressedTo vs:term_status "stable" .
 iado:administeredBy vs:term_status "testing" .
 iado:adopts vs:term_status "testing" .
+iado:allProvisionsRecorded vs:term_status "testing" .
 iado:amends vs:term_status "stable" .
 iado:amendsTextOf vs:term_status "stable" .
 iado:amount vs:term_status "stable" .
@@ -972,6 +1004,7 @@ iado:contactFor vs:term_status "stable" .
 iado:copiedTo vs:term_status "stable" .
 iado:corrects vs:term_status "testing" .
 iado:deadline vs:term_status "stable" .
+iado:deadlineAt vs:term_status "stable" .
 iado:documentNumber vs:term_status "stable" .
 iado:documentTitle vs:term_status "testing" .
 iado:effectiveFrom vs:term_status "stable" .
@@ -983,6 +1016,7 @@ iado:endedOn vs:term_status "stable" .
 iado:entryIntoForceDate vs:term_status "testing" .
 iado:evidenceIn vs:term_status "stable" .
 iado:exceptFor vs:term_status "testing" .
+iado:exceptionTo vs:term_status "unstable" .
 iado:expiryDate vs:term_status "testing" .
 iado:extends vs:term_status "testing" .
 iado:forwards vs:term_status "stable" .
@@ -1029,8 +1063,10 @@ iado:percentOf vs:term_status "stable" .
 iado:provisionOf vs:term_status "stable" .
 iado:publishes vs:term_status "stable" .
 iado:quotedText vs:term_status "stable" .
+iado:readWith vs:term_status "unstable" .
 iado:regulates vs:term_status "stable" .
 iado:replaces vs:term_status "stable" .
+iado:requiresRatificationBy vs:term_status "unstable" .
 iado:respondVia vs:term_status "stable" .
 iado:reviewOutcome vs:term_status "testing" .
 iado:revises vs:term_status "stable" .
@@ -1041,6 +1077,7 @@ iado:softwareVersion vs:term_status "testing" .
 iado:sourceURL vs:term_status "testing" .
 iado:startDate vs:term_status "stable" .
 iado:startOffset vs:term_status "unstable" .
+iado:statedPreviousAmount vs:term_status "testing" .
 iado:statusDate vs:term_status "stable" .
 iado:statusDerived vs:term_status "stable" .
 iado:supersedes vs:term_status "stable" .
